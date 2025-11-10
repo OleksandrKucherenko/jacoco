@@ -36,7 +36,9 @@ public final class Filters {
 	public static IFilter all() {
 		final IFilter allCommonFilters = allCommonFilters();
 		final IFilter allKotlinFilters = allKotlinFilters();
-		final IFilter allNonKotlinFilters = allNonKotlinFilters();
+		final IFilter allNonKotlinFilters = new FilterSet( //
+				new GosuNullSafetyFilter(), //
+				new SyntheticFilter());
 		return new IFilter() {
 			public void filter(final MethodNode methodNode,
 					final IFilterContext context, final IFilterOutput output) {
@@ -67,12 +69,12 @@ public final class Filters {
 				new RecordsFilter(), //
 				new ExhaustiveSwitchFilter(), //
 				new RecordPatternFilter(), //
-				new AnnotationGeneratedFilter(), //
-				new GosuNullSafetyFilter());
+				new AnnotationGeneratedFilter());
 	}
 
 	private static IFilter allNonKotlinFilters() {
 		return new FilterSet( //
+				new GosuNullSafetyFilter(), //
 				new SyntheticFilter());
 	}
 
