@@ -97,6 +97,11 @@ final class GosuNullSafetyFilter implements IFilter {
 				return false;
 			}
 
+			// Verify label is not null before using it
+			if (ifnonnull.label == null) {
+				return false;
+			}
+
 			// Pattern matched - ignore the null-safety check
 			output.ignore(var, ifnonnull);
 			output.ignore(ifnonnull.label, cursor);
@@ -115,6 +120,11 @@ final class GosuNullSafetyFilter implements IFilter {
 			}
 			final JumpInsnNode ifnonnull = (JumpInsnNode) cursor;
 			final AbstractInsnNode successLabel = ifnonnull.label;
+
+			// Verify label is not null
+			if (successLabel == null) {
+				return false;
+			}
 
 			// Look for NPE creation pattern
 			nextIsType(org.objectweb.asm.Opcodes.NEW,
@@ -141,7 +151,7 @@ final class GosuNullSafetyFilter implements IFilter {
 
 			// Next should be success label
 			next();
-			if (cursor != successLabel) {
+			if (cursor == null || cursor != successLabel) {
 				return false;
 			}
 
@@ -163,6 +173,11 @@ final class GosuNullSafetyFilter implements IFilter {
 			final JumpInsnNode ifnonnull = (JumpInsnNode) cursor;
 			final AbstractInsnNode successLabel = ifnonnull.label;
 
+			// Verify label is not null
+			if (successLabel == null) {
+				return false;
+			}
+
 			// Match aconst_null -> areturn
 			nextIs(org.objectweb.asm.Opcodes.ACONST_NULL);
 			if (cursor == null) {
@@ -176,7 +191,7 @@ final class GosuNullSafetyFilter implements IFilter {
 
 			// Next should be success label
 			next();
-			if (cursor != successLabel) {
+			if (cursor == null || cursor != successLabel) {
 				return false;
 			}
 
@@ -212,6 +227,11 @@ final class GosuNullSafetyFilter implements IFilter {
 				return false;
 			}
 
+			// Verify label is not null before using it
+			if (ifnonnull.label == null) {
+				return false;
+			}
+
 			// Pattern matched - ignore the null-safety check
 			output.ignore(var, ifnonnull);
 			output.ignore(ifnonnull.label, cursor);
@@ -243,14 +263,23 @@ final class GosuNullSafetyFilter implements IFilter {
 
 			// Optional checkcast
 			next();
-			if (cursor != null && cursor
-					.getOpcode() == org.objectweb.asm.Opcodes.CHECKCAST) {
+			if (cursor == null) {
+				return false;
+			}
+			if (cursor.getOpcode() == org.objectweb.asm.Opcodes.CHECKCAST) {
 				next();
+				if (cursor == null) {
+					return false;
+				}
 			}
 
 			// Match goto
-			if (cursor == null
-					|| cursor.getOpcode() != org.objectweb.asm.Opcodes.GOTO) {
+			if (cursor.getOpcode() != org.objectweb.asm.Opcodes.GOTO) {
+				return false;
+			}
+
+			// Verify label is not null before using it
+			if (ifnonnull.label == null) {
 				return false;
 			}
 
