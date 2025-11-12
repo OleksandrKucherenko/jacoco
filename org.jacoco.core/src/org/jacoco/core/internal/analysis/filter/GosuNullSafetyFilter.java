@@ -102,6 +102,12 @@ final class GosuNullSafetyFilter implements IFilter {
 				return false;
 			}
 
+			// Verify that the label comes next (if not, pattern doesn't match)
+			next();
+			if (cursor == null || cursor != ifnonnull.label) {
+				return false;
+			}
+
 			// Pattern matched - ignore the null-safety check
 			output.ignore(var, ifnonnull);
 			output.ignore(ifnonnull.label, cursor);
@@ -232,6 +238,12 @@ final class GosuNullSafetyFilter implements IFilter {
 				return false;
 			}
 
+			// Verify that the label comes next (if not, pattern doesn't match)
+			next();
+			if (cursor == null || cursor != ifnonnull.label) {
+				return false;
+			}
+
 			// Pattern matched - ignore the null-safety check
 			output.ignore(var, ifnonnull);
 			output.ignore(ifnonnull.label, cursor);
@@ -280,6 +292,12 @@ final class GosuNullSafetyFilter implements IFilter {
 
 			// Verify label is not null before using it
 			if (ifnonnull.label == null) {
+				return false;
+			}
+
+			// Verify that the label comes next (if not, pattern doesn't match)
+			next();
+			if (cursor == null || cursor != ifnonnull.label) {
 				return false;
 			}
 
