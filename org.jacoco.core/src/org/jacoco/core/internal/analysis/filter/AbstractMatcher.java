@@ -176,4 +176,63 @@ abstract class AbstractMatcher {
 		return cursor;
 	}
 
+	/**
+	 * Moves {@link #cursor} to next instruction if it has given opcode,
+	 * otherwise sets it to <code>null</code>.
+	 *
+	 * @param opcode
+	 *            expected opcode
+	 * @return <code>true</code> if cursor is not null after the operation
+	 */
+	final boolean safeNextIs(final int opcode) {
+		nextIs(opcode);
+		return cursor != null;
+	}
+
+	/**
+	 * Moves {@link #cursor} to next instruction.
+	 *
+	 * @return <code>true</code> if cursor is not null after the operation
+	 */
+	final boolean safeNext() {
+		next();
+		return cursor != null;
+	}
+
+	/**
+	 * Moves {@link #cursor} to next instruction if it is {@link TypeInsnNode}
+	 * with given opcode and operand, otherwise sets it to <code>null</code>.
+	 *
+	 * @param opcode
+	 *            expected opcode
+	 * @param desc
+	 *            expected descriptor
+	 * @return <code>true</code> if cursor is not null after the operation
+	 */
+	final boolean safeNextIsType(final int opcode, final String desc) {
+		nextIsType(opcode, desc);
+		return cursor != null;
+	}
+
+	/**
+	 * Moves {@link #cursor} to next instruction if it is {@link MethodInsnNode}
+	 * with given opcode, owner, name and descriptor, otherwise sets it to
+	 * <code>null</code>.
+	 *
+	 * @param opcode
+	 *            expected opcode
+	 * @param owner
+	 *            expected owner
+	 * @param name
+	 *            expected method name
+	 * @param descriptor
+	 *            expected method descriptor
+	 * @return <code>true</code> if cursor is not null after the operation
+	 */
+	final boolean safeNextIsInvoke(final int opcode, final String owner,
+			final String name, final String descriptor) {
+		nextIsInvoke(opcode, owner, name, descriptor);
+		return cursor != null;
+	}
+
 }
