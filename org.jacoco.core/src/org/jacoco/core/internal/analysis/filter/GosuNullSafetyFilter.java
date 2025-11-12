@@ -179,12 +179,23 @@ final class GosuNullSafetyFilter implements IFilter {
 		public boolean match(final AbstractMatcher matcher) {
 			if (jumpCapture.node == null)
 				return false;
+
 			final JumpInsnNode jump = (JumpInsnNode) jumpCapture.node;
 			if (jump.label == null)
 				return false;
-			if (!matcher.safeNext())
-				return false;
-			return matcher.cursor == jump.label;
+
+			// From current cursor (after GOTO), check if next is the target
+			// label
+			AbstractInsnNode nextAfterGoto = matcher.cursor.getNext();
+
+			if (nextAfterGoto == jump.label) {
+				// Skip the label to the next opcode
+				matcher.cursor = AbstractMatcher
+						.skipNonOpcodes(jump.label.getNext());
+				return true;
+			}
+
+			return false;
 		}
 	}
 
