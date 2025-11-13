@@ -36,9 +36,7 @@ public final class Filters {
 	public static IFilter all() {
 		final IFilter allCommonFilters = allCommonFilters();
 		final IFilter allKotlinFilters = allKotlinFilters();
-		final IFilter allNonKotlinFilters = new FilterSet( //
-				new GosuNullSafetyFilter(), //
-				new SyntheticFilter());
+		final IFilter allNonKotlinFilters = allNonKotlinFilters();
 		return new IFilter() {
 			public void filter(final MethodNode methodNode,
 					final IFilterContext context, final IFilterOutput output) {
